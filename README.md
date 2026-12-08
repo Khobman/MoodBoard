@@ -46,5 +46,8 @@ Set your team under *Signing & Capabilities* for both targets (the app group
 ## Previews
 
 CI builds the app on a macOS runner and renders every widget with SwiftUI's
-`ImageRenderer` (`Moodboard --render-previews <dir>`). Grab the PNGs from the
-**widget-previews** artifact on any Actions run, or see `docs/previews/`.
+`ImageRenderer` (`Moodboard --render-previews <dir>`), then publishes the PNGs to the
+[`previews`](../../tree/previews) branch, so they always match the code.
+
+![Oat Latte](../previews/board-latte.png)
+![Lavender Dusk](../previews/board-dusk.png)

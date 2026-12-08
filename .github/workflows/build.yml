@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -32,3 +35,13 @@ jobs:
         with:
           name: widget-previews
           path: previews
+      - name: Publish previews to the `previews` branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cd previews
+          git init -q -b previews
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Widget previews for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previews
