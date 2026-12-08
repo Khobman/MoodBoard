@@ -31,8 +31,8 @@ struct NoteCard: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
 
-            PressedSprig(stem: theme.accent.opacity(0.9), petal: theme.accentSoft)
-                .frame(width: 34, height: 48)
+            PressedSprig(stem: theme.accent, petal: theme.isDark ? theme.accent.opacity(0.55) : theme.tape)
+                .frame(width: 44, height: 60)
                 .rotationEffect(.degrees(18))
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                 .offset(x: 6, y: 4)
@@ -57,8 +57,8 @@ struct NoteCard: View {
                     .tracking(2)
                     .foregroundStyle(theme.inkSoft)
                 Spacer(minLength: 0)
-                PressedSprig(stem: theme.accent.opacity(0.9), petal: theme.accentSoft)
-                    .frame(width: 30, height: 42)
+                PressedSprig(stem: theme.accent, petal: theme.isDark ? theme.accent.opacity(0.55) : theme.tape)
+                    .frame(width: 40, height: 54)
                     .rotationEffect(.degrees(-12))
             }
             .frame(width: 88, alignment: .leading)

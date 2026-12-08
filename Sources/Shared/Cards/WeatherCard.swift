@@ -49,7 +49,7 @@ struct WeatherCard: View {
     }
 
     private var medium: some View {
-        HStack(spacing: 18) {
+        HStack(alignment: .top, spacing: 18) {
             VStack(alignment: .leading, spacing: 0) {
                 Eyebrow(text: weather.place, theme: theme)
                 Spacer(minLength: 0)
@@ -60,22 +60,39 @@ struct WeatherCard: View {
                     .font(MoodFont.label(9.5))
                     .foregroundStyle(theme.inkSoft)
             }
-            VStack(alignment: .leading, spacing: 8) {
-                icon
-                Text(weather.mood.phrase)
-                    .font(MoodFont.serifItalic(18))
-                    .foregroundStyle(theme.ink)
+            .frame(width: 112, alignment: .leading)
+            .frame(maxHeight: .infinity)
+
+            Rectangle()
+                .fill(theme.inkSoft.opacity(0.25))
+                .frame(width: 0.5)
+                .padding(.vertical, 6)
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .top) {
+                    Text(weather.mood.phrase)
+                        .font(MoodFont.serifItalic(22))
+                        .foregroundStyle(theme.ink)
+                    Spacer(minLength: 0)
+                    icon
+                }
+                Text("today feels like…")
+                    .font(MoodFont.label(9.5))
+                    .foregroundStyle(theme.inkSoft)
                 Spacer(minLength: 0)
-                HStack(alignment: .firstTextBaseline, spacing: 5) {
-                    Image(systemName: "cup.and.saucer")
+                HStack(alignment: .center, spacing: 6) {
+                    Image(systemName: "cup.and.saucer.fill")
                         .font(.system(size: 10))
                         .foregroundStyle(theme.accent)
                     Text(weather.mood.suggestion)
-                        .font(MoodFont.hand(13))
-                        .foregroundStyle(theme.inkSoft)
+                        .font(MoodFont.hand(14))
+                        .foregroundStyle(theme.ink.opacity(0.8))
                 }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(theme.accentSoft.opacity(theme.isDark ? 0.8 : 0.5)))
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
     }
 }

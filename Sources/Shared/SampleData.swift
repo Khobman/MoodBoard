@@ -77,6 +77,8 @@ enum SampleData {
         TodoItem(title: "finish chapter 7"),
         TodoItem(title: "call grandma"),
         TodoItem(title: "fresh flowers for the desk"),
+        TodoItem(title: "10 min stretch", done: true),
+        TodoItem(title: "write three good things"),
     ]
 
     static var countdown: Countdown {

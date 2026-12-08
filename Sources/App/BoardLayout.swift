@@ -45,7 +45,7 @@ struct BoardLayout: View {
                 WidgetChrome(theme: theme, size: .medium) { WeatherCard(theme: theme, size: .medium, weather: data.weather) }
                 WidgetChrome(theme: theme, size: .medium) { CalendarCard(theme: theme, size: .medium, date: data.date) }
             }
-            VStack(spacing: spacing) {
+            VStack(spacing: (2 * 170 + 382 + 2 * spacing - 4 * 170) / 3) {
                 HStack(spacing: spacing) {
                     WidgetChrome(theme: theme, size: .small) { NoteCard(theme: theme, size: .small, note: SampleData.note(for: data.date.addingTimeInterval(86_400)), date: data.date) }
                     WidgetChrome(theme: theme, size: .small) { PolaroidCard(theme: theme, size: .small, photos: Array(data.photos.dropFirst(2)) + data.photos) }

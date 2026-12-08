@@ -57,8 +57,8 @@ struct TodoCard: View {
             Spacer(minLength: 0)
             if size == .large {
                 HStack {
-                    PressedSprig(stem: theme.accent.opacity(0.9), petal: theme.accentSoft)
-                        .frame(width: 26, height: 36)
+                    PressedSprig(stem: theme.accent, petal: theme.isDark ? theme.accent.opacity(0.55) : theme.tape)
+                        .frame(width: 36, height: 48)
                     Text("one thing at a time")
                         .font(MoodFont.hand(13))
                         .foregroundStyle(theme.inkSoft)

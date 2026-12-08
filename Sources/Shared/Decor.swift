@@ -116,20 +116,28 @@ struct PressedSprig: View {
                 var leaf = Path(ellipseIn: CGRect(x: -w * 0.09, y: -h * 0.035, width: w * 0.18, height: h * 0.07))
                 leaf = leaf.applying(CGAffineTransform(rotationAngle: rot * .pi / 180))
                 leaf = leaf.applying(CGAffineTransform(translationX: w * lx, y: h * ly))
-                ctx.fill(leaf, with: .color(stem.opacity(0.75)))
+                ctx.fill(leaf, with: .color(stem.opacity(0.6)))
             }
 
-            // five-petal bloom
-            let center = CGPoint(x: w * 0.7, y: h * 0.12)
-            for i in 0..<5 {
-                let a = Double(i) / 5 * 2 * .pi
-                var petalPath = Path(ellipseIn: CGRect(x: -w * 0.06, y: -w * 0.13, width: w * 0.12, height: w * 0.13))
-                petalPath = petalPath.applying(CGAffineTransform(rotationAngle: a))
-                petalPath = petalPath.applying(CGAffineTransform(translationX: center.x, y: center.y))
-                ctx.fill(petalPath, with: .color(petal.opacity(0.85)))
+            // five-petal blooms: one open flower at the tip, a smaller one on a side shoot
+            func bloom(_ c: CGPoint, _ r: CGFloat) {
+                for i in 0..<5 {
+                    let a = Double(i) / 5 * 2 * .pi
+                    var petalPath = Path(ellipseIn: CGRect(x: -r * 0.42, y: -r, width: r * 0.84, height: r))
+                    petalPath = petalPath.applying(CGAffineTransform(rotationAngle: a))
+                    petalPath = petalPath.applying(CGAffineTransform(translationX: c.x, y: c.y))
+                    ctx.fill(petalPath, with: .color(petal))
+                    ctx.stroke(petalPath, with: .color(stem.opacity(0.25)), lineWidth: 0.4)
+                }
+                ctx.fill(Path(ellipseIn: CGRect(x: c.x - r * 0.22, y: c.y - r * 0.22, width: r * 0.44, height: r * 0.44)),
+                         with: .color(stem))
             }
-            ctx.fill(Path(ellipseIn: CGRect(x: center.x - 2.2, y: center.y - 2.2, width: 4.4, height: 4.4)),
-                     with: .color(stem))
+            var shoot = Path()
+            shoot.move(to: CGPoint(x: w * 0.30, y: h * 0.56))
+            shoot.addQuadCurve(to: CGPoint(x: w * 0.12, y: h * 0.34), control: CGPoint(x: w * 0.16, y: h * 0.5))
+            ctx.stroke(shoot, with: .color(stem), style: StrokeStyle(lineWidth: 0.9, lineCap: .round))
+            bloom(CGPoint(x: w * 0.12, y: h * 0.34), w * 0.16)
+            bloom(CGPoint(x: w * 0.7, y: h * 0.12), w * 0.24)
         }
     }
 }
