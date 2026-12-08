@@ -30,32 +30,53 @@ struct BoardLayout: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: spacing) {
-            VStack(spacing: spacing) {
-                WidgetChrome(theme: theme, size: .medium) {
-                    NoteCard(theme: theme, size: .medium, note: SampleData.note(for: data.date), date: data.date)
-                }
-                HStack(spacing: spacing) {
-                    WidgetChrome(theme: theme, size: .small) { CalendarCard(theme: theme, size: .small, date: data.date) }
-                    WidgetChrome(theme: theme, size: .small) { CountdownCard(theme: theme, size: .small, countdown: data.countdown) }
-                }
-                WidgetChrome(theme: theme, size: .large) { TodoCard(theme: theme, size: .large, items: data.todos) }
+            leftColumn
+            middleColumn
+            rightColumn
+        }
+    }
+
+    private var leftColumn: some View {
+        VStack(spacing: spacing) {
+            WidgetChrome(theme: theme, size: .medium) {
+                NoteCard(theme: theme, size: .medium, note: SampleData.note(for: data.date), date: data.date)
             }
-            VStack(spacing: spacing) {
-                WidgetChrome(theme: theme, size: .large) { PolaroidCard(theme: theme, size: .large, photos: data.photos) }
-                WidgetChrome(theme: theme, size: .medium) { WeatherCard(theme: theme, size: .medium, weather: data.weather) }
-                WidgetChrome(theme: theme, size: .medium) { CalendarCard(theme: theme, size: .medium, date: data.date) }
+            HStack(spacing: spacing) {
+                WidgetChrome(theme: theme, size: .small) { CalendarCard(theme: theme, size: .small, date: data.date) }
+                WidgetChrome(theme: theme, size: .small) { CountdownCard(theme: theme, size: .small, countdown: data.countdown) }
             }
-            VStack(spacing: (2 * 170 + 382 + 2 * spacing - 4 * 170) / 3) {
-                HStack(spacing: spacing) {
-                    WidgetChrome(theme: theme, size: .small) { NoteCard(theme: theme, size: .small, note: SampleData.note(for: data.date.addingTimeInterval(86_400)), date: data.date) }
-                    WidgetChrome(theme: theme, size: .small) { PolaroidCard(theme: theme, size: .small, photos: Array(data.photos.dropFirst(2)) + data.photos) }
-                }
-                WidgetChrome(theme: theme, size: .medium) { PaletteCard(theme: theme, size: .medium, palette: SampleData.palette(for: data.date)) }
-                WidgetChrome(theme: theme, size: .medium) { RitualsCard(theme: theme, size: .medium, water: data.water, done: data.rituals) }
-                HStack(spacing: spacing) {
-                    WidgetChrome(theme: theme, size: .small) { WeatherCard(theme: theme, size: .small, weather: data.weather) }
-                    WidgetChrome(theme: theme, size: .small) { RitualsCard(theme: theme, size: .small, water: data.water, done: data.rituals) }
-                }
+            WidgetChrome(theme: theme, size: .large) { TodoCard(theme: theme, size: .large, items: data.todos) }
+        }
+    }
+
+    private var middleColumn: some View {
+        VStack(spacing: spacing) {
+            WidgetChrome(theme: theme, size: .large) { PolaroidCard(theme: theme, size: .large, photos: data.photos) }
+            WidgetChrome(theme: theme, size: .medium) { WeatherCard(theme: theme, size: .medium, weather: data.weather) }
+            WidgetChrome(theme: theme, size: .medium) { CalendarCard(theme: theme, size: .medium, date: data.date) }
+        }
+    }
+
+    /// Four rows of small/medium cards, spaced so the column ends level with the others.
+    private var rightSpacing: CGFloat {
+        let tall: CGFloat = 170 + 170 + 382 + 2 * spacing
+        return (tall - 4 * 170) / 3
+    }
+
+    private var tomorrowNote: String { SampleData.note(for: data.date.addingTimeInterval(86_400)) }
+    private var rotatedPhotos: [PolaroidPhoto] { Array(data.photos.dropFirst(2)) + data.photos }
+
+    private var rightColumn: some View {
+        VStack(spacing: rightSpacing) {
+            HStack(spacing: spacing) {
+                WidgetChrome(theme: theme, size: .small) { NoteCard(theme: theme, size: .small, note: tomorrowNote, date: data.date) }
+                WidgetChrome(theme: theme, size: .small) { PolaroidCard(theme: theme, size: .small, photos: rotatedPhotos) }
+            }
+            WidgetChrome(theme: theme, size: .medium) { PaletteCard(theme: theme, size: .medium, palette: SampleData.palette(for: data.date)) }
+            WidgetChrome(theme: theme, size: .medium) { RitualsCard(theme: theme, size: .medium, water: data.water, done: data.rituals) }
+            HStack(spacing: spacing) {
+                WidgetChrome(theme: theme, size: .small) { WeatherCard(theme: theme, size: .small, weather: data.weather) }
+                WidgetChrome(theme: theme, size: .small) { RitualsCard(theme: theme, size: .small, water: data.water, done: data.rituals) }
             }
         }
     }
