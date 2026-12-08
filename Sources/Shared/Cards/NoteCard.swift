@@ -50,7 +50,7 @@ struct NoteCard: View {
                     .font(MoodFont.hand(15))
                     .foregroundStyle(theme.accent)
                 Text(date.formatted(.dateTime.day()))
-                    .font(MoodFont.serif(54, weight: .light))
+                    .font(MoodFont.serif(46, weight: .light))
                     .foregroundStyle(theme.ink)
                 Text(date.formatted(.dateTime.month(.wide)).uppercased())
                     .font(MoodFont.label(9, weight: .semibold))
@@ -58,7 +58,7 @@ struct NoteCard: View {
                     .foregroundStyle(theme.inkSoft)
                 Spacer(minLength: 0)
                 PressedSprig(stem: theme.accent, petal: theme.isDark ? theme.accent.opacity(0.55) : theme.tape)
-                    .frame(width: 40, height: 54)
+                    .frame(width: 32, height: 44)
                     .rotationEffect(.degrees(-12))
             }
             .frame(width: 88, alignment: .leading)
